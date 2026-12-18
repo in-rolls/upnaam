@@ -447,6 +447,27 @@ def _bihar_ration_counts(args: argparse.Namespace) -> None:
         )
 
 
+#: Columns of the ranked-candidates table `reconcile rank` writes and
+#: `reconcile decide` reads.
+_RANKED_CANDIDATE_COLUMNS = (
+    "observed_form",
+    "context",
+    "canonical_id",
+    "canonical_label",
+    "rank",
+    "eligible",
+    "support",
+    "total_support",
+    "support_share",
+    "weighted_similarity",
+    "sources",
+    "evidence_tiers",
+    "min_support_threshold",
+    "min_similarity_threshold",
+    "reconciliation_revision",
+)
+
+
 def _reconcile_rank(args: argparse.Namespace) -> None:
     frame = read_table(args.input)
     required = {
@@ -488,23 +509,7 @@ def _reconcile_rank(args: argparse.Namespace) -> None:
         }
         for item in candidates
     ]
-    columns = [
-        "observed_form",
-        "context",
-        "canonical_id",
-        "canonical_label",
-        "rank",
-        "eligible",
-        "support",
-        "total_support",
-        "support_share",
-        "weighted_similarity",
-        "sources",
-        "evidence_tiers",
-        "min_support_threshold",
-        "min_similarity_threshold",
-        "reconciliation_revision",
-    ]
+    columns = list(_RANKED_CANDIDATE_COLUMNS)
     write_table(pd.DataFrame(rows, columns=pd.Index(columns)), args.output)
 
 
@@ -623,23 +628,7 @@ def _split_values(value: object) -> tuple[str, ...]:
 
 def _reconcile_decide(args: argparse.Namespace) -> None:
     frame = read_table(args.input)
-    required = {
-        "observed_form",
-        "context",
-        "canonical_id",
-        "canonical_label",
-        "rank",
-        "eligible",
-        "support",
-        "total_support",
-        "support_share",
-        "weighted_similarity",
-        "sources",
-        "evidence_tiers",
-        "min_support_threshold",
-        "min_similarity_threshold",
-        "reconciliation_revision",
-    }
+    required = set(_RANKED_CANDIDATE_COLUMNS)
     missing = required.difference(frame.columns)
     if missing:
         raise ValueError(f"ranked candidates are missing columns: {sorted(missing)}")
