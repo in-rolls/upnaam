@@ -209,6 +209,13 @@ def _prepare(
     return {"counts": dict(counts), "relationship_labels": dict(relationships)}
 
 
+#: Limitation of any profile whose Latin forms come from a caller's local map.
+MAPPED_LATIN_LIMITATION = (
+    "Latin forms come from the supplied map; format checks do not establish "
+    "transliteration accuracy. No spelling merge, lookup or model promotion."
+)
+
+
 def resolve_inventory(
     inventory: Path,
     source_audit: Path,

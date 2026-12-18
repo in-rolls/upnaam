@@ -10,6 +10,7 @@ from typing import Any
 from upnaam.adapters.devanagari import devanagari_character, devanagari_tokens
 from upnaam.adapters.electors import ElectorSource
 from upnaam.adapters.jk_inventory import (
+    MAPPED_LATIN_LIMITATION,
     InventoryProfile,
     load_romanization_map,
     resolve_inventory,
@@ -119,8 +120,7 @@ def resolve_jk_hindi(
         ),
         limitations=(
             *LIMITATIONS,
-            "Latin forms come from the supplied map; format checks do not establish "
-            "transliteration accuracy. No spelling merge, lookup or model promotion.",
+            MAPPED_LATIN_LIMITATION,
         ),
     )
     return resolve_inventory(
