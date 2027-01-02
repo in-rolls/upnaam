@@ -1,5 +1,5 @@
 import json
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pandas as pd
 import pyarrow.parquet as pq
@@ -15,6 +15,9 @@ from upnaam.adapters.punjab import (
 )
 from upnaam.cli import main
 from upnaam.normalization import normalize_latin_token
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def _roll_frame() -> pd.DataFrame:

@@ -1,10 +1,13 @@
 import json
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pandas as pd
 import pytest
 
 from upnaam.cli import main
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def test_cli_normalize_select_and_resolve(tmp_path: Path) -> None:

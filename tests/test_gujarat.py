@@ -1,5 +1,5 @@
 import json
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -9,6 +9,9 @@ from upnaam.adapters.gujarat import (
     resolve_gujarat_name,
     write_gujarat_audit,
 )
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def test_gujarat_selects_the_first_written_token_and_maps_it():

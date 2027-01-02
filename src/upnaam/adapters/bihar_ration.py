@@ -113,7 +113,7 @@ def aggregate_bihar_ration_rows(
             continue
         try:
             roster: Any = json.loads(roster_value)
-        except (json.JSONDecodeError, UnicodeDecodeError):
+        except json.JSONDecodeError, UnicodeDecodeError:
             malformed_json_households += 1
             continue
         if not isinstance(roster, list):

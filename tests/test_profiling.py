@@ -1,10 +1,13 @@
 import gzip
 import json
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pandas as pd
 
 from upnaam.profiling import profile_configured_sources, write_profile
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def test_profiles_local_sources_without_cloud_queries(tmp_path: Path) -> None:

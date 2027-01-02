@@ -2,7 +2,7 @@ import gzip
 import json
 import sqlite3
 from contextlib import closing
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pandas as pd
 import pytest
@@ -14,6 +14,9 @@ from upnaam.adapters.bihar_ration import (
     write_bihar_ration_aggregate_audit,
 )
 from upnaam.cli import main
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def _roster(*members: object) -> str:

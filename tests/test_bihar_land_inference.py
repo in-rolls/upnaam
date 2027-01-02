@@ -1,5 +1,5 @@
 import json
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pandas as pd
 import pyarrow.parquet as pq
@@ -13,6 +13,9 @@ from upnaam.adapters.bihar_land_inference import (
     infer_bihar_land_surname_counts,
 )
 from upnaam.cli import main
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def _names() -> pd.DataFrame:
