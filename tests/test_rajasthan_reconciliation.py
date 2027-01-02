@@ -1,5 +1,5 @@
 import json
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pandas as pd
 import pyarrow.parquet as pq
@@ -12,6 +12,9 @@ from upnaam.adapters.rajasthan import (
     write_rajasthan_evidence_audit,
 )
 from upnaam.cli import main
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def _links() -> pd.DataFrame:

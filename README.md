@@ -15,7 +15,7 @@ pip install upnaam
 ```
 
 Karnataka token romanization uses the optional Indicate integration and Python
-3.13 or later:
+3.14 or later:
 
 ```console
 pip install "upnaam[romanization]"

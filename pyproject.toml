@@ -9,12 +9,12 @@ description = "Resolve surnames in parsed Indian electoral rolls"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 dependencies = [
     "duckdb>=1.5.5",
-    "numpy>=2.1.0",
-    "pandas>=2.2.3",
-    "pyarrow>=18,!=19.0.0",
+    "numpy>=2.3.2",
+    "pandas>=2.3.3",
+    "pyarrow>=22.0.0,!=19.0.0",
     "rapidfuzz>=3.14.1",
 ]
 keywords = [
@@ -80,7 +80,7 @@ typeCheckingMode = "standard"
 
 [tool.ruff]
 line-length = 88
-target-version = "py313"
+target-version = "py314"
 
 [tool.ruff.lint]
 external = ["DOC"]

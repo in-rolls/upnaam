@@ -2,7 +2,7 @@ import gzip
 import json
 import sqlite3
 from contextlib import closing
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import apsw
 import pytest
@@ -13,6 +13,9 @@ from upnaam.compressed_sqlite import (
     build_gzip_sqlite_index,
     open_gzip_sqlite,
 )
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def _compressed_database(tmp_path: Path) -> tuple[list[Path], Path]:

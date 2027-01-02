@@ -1,5 +1,5 @@
 import json
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pandas as pd
 import pyarrow.parquet as pq
@@ -12,6 +12,9 @@ from upnaam.research.linked import (
     resolve_family_surnames,
     resolve_linked_surnames,
 )
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def _write_links(path: Path) -> None:

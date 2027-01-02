@@ -1,9 +1,12 @@
 import json
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
 from upnaam.policy import load_default_resolver_policy, load_resolver_policy
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def _write_policy(path: Path, **overrides: object) -> None:

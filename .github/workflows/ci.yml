@@ -24,6 +24,6 @@ jobs:
     with:
       run-lower-bounds: true
       wheel-import: upnaam
-      python-versions: '["3.13", "3.14"]'
+      python-versions: '["3.14", "3.15"]'
       coverage-floor: 90
       run-preen: true
